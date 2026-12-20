@@ -69,6 +69,69 @@
             </div>
           </div>
 
+            <!-- SLA KPI Cards -->
+<div class="row">
+  <div class="col-12 col-sm-6 col-md-3">
+    <div class="info-box mb-3">
+      <span class="info-box-icon bg-success elevation-1">
+        <i class="fas fa-check-circle"></i>
+      </span>
+      <div class="info-box-content">
+        <span class="info-box-text">{{ t('dashboard.slaOnTrack') }}</span>
+        <span class="info-box-number">{{ sla.on_track }}</span>
+        <span class="text-xs text-muted">{{ t('dashboard.slaWithinLimit') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-md-3">
+    <div class="info-box mb-3">
+      <span class="info-box-icon bg-warning elevation-1">
+        <i class="fas fa-exclamation-triangle text-white"></i>
+      </span>
+      <div class="info-box-content">
+        <span class="info-box-text">{{ t('dashboard.slaAtRisk') }}</span>
+        <span class="info-box-number">{{ sla.at_risk }}</span>
+        <span class="text-xs text-muted">{{ t('dashboard.slaFinalQuarter') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-md-3">
+    <div class="info-box mb-3">
+      <span class="info-box-icon bg-danger elevation-1">
+        <i class="fas fa-fire"></i>
+      </span>
+      <div class="info-box-content">
+        <span class="info-box-text">{{ t('dashboard.slaBreached') }}</span>
+        <span class="info-box-number">{{ sla.breached }}</span>
+        <span class="text-xs text-muted">{{ t('dashboard.slaPastDeadline') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-md-3">
+    <div class="info-box mb-3">
+      <span class="info-box-icon bg-info elevation-1">
+        <i class="fas fa-shield-alt"></i>
+      </span>
+      <div class="info-box-content">
+        <span class="info-box-text">{{ t('dashboard.slaCompliance') }}</span>
+        <span class="info-box-number">{{ sla.compliance_rate }}%</span>
+        <div class="progress progress-sm mt-1">
+          <div
+            class="progress-bar"
+            :class="sla.compliance_rate >= 90 ? 'bg-success' : sla.compliance_rate >= 70 ? 'bg-warning' : 'bg-danger'"
+            :style="{ width: `${sla.compliance_rate}%` }"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
           <!-- Row 1: Ticket Trends & Open Tickets Statistics -->
           <div class="row">
             <!-- Ticket Trends Line Chart -->
@@ -347,6 +410,38 @@ const trendsChartData = computed(() => ({
   ],
 }))
 
+const sla = computed(() => dashboard.value?.sla ?? {
+  active_total: 0,
+  on_track: 0,
+  at_risk: 0,
+  breached: 0,
+  compliance_rate: 100,
+  watch_list: [],
+});
+
+const slaPercent = computed(() => {
+  const total = sla.value.active_total;
+  if (!total) {
+    return { onTrack: 0, atRisk: 0, breached: 0 };
+  }
+  return {
+    onTrack: Math.round((sla.value.on_track / total) * 100),
+    atRisk: Math.round((sla.value.at_risk / total) * 100),
+    breached: Math.round((sla.value.breached / total) * 100),
+  };
+});
+
+function formatSlaDuration(minutes) {
+  const abs = Math.abs(Math.round(minutes));
+  const hrs = Math.floor(abs / 60);
+  const mins = abs % 60;
+  const duration = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+  return minutes <= 0
+    ? `${t('dashboard.slaOverdue')} ${duration}`
+    : `${duration} ${t('dashboard.slaRemaining')}`;
+}
+
+
 const categoryChartData = computed(() => ({
   labels: dashboard.category_overview.labels,
   datasets: [
@@ -371,4 +466,6 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+
 </script>

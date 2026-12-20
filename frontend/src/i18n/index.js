@@ -76,6 +76,13 @@ const messages = {
       lowPriority: 'Low Priority',
       categoryOverview: 'Resolved & Pending Tickets by Category',
       categoryDist: 'CATEGORY DISTRIBUTION',
+       slaOnTrack: 'On Track',
+      slaWithinLimit: 'Within SLA limit',
+      slaAtRisk: 'At Risk',
+      slaFinalQuarter: 'Less than 25% time left',
+      slaBreached: 'Breached',
+      slaPastDeadline: 'Past SLA deadline',
+      slaCompliance: 'SLA Compliance',
     },
     tickets: {
       listTitle: 'Ticket List',
@@ -243,8 +250,9 @@ const messages = {
       signIn: 'Sign In',
       demoHint: 'Quick Demo Accounts (password: password)',
     },
-  },
 
+},
+      
   km: {
     brand: 'ប្រព័ន្ធជំនួយ IT',
     common: {
@@ -320,6 +328,13 @@ const messages = {
       lowPriority: 'អាទិភាពទាប',
       categoryOverview: 'សំបុត្របានដោះស្រាយ និងកំពុងរង់ចាំតាមប្រភេទ',
       categoryDist: 'ការបែងចែកតាមប្រភេទបញ្ហា',
+      slaOnTrack: 'តាមផែនការ',
+      slaWithinLimit: 'នៅក្នុងកម្រិត SLA',
+      slaAtRisk: 'ប្រឈមហានិភ័យ',
+      slaFinalQuarter: 'នៅសល់ពេលតិចជាង 25%',
+      slaBreached: 'ហួសកំណត់',
+      slaPastDeadline: 'ហួសកាលកំណត់ SLA',
+      slaCompliance: 'ការអនុលោមតាម SLA',
     },
     tickets: {
       listTitle: 'បញ្ជីសំណើសុំជំនួយ',
@@ -488,6 +503,7 @@ const messages = {
       demoHint: 'គណនីសាកល្បង (ពាក្យសម្ងាត់៖ password)',
     },
   },
+  
 }
 
 const currentLocale = ref(localStorage.getItem('locale') || 'en')
